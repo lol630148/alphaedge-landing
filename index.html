@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlphaEdge — AI-Powered Quant Research Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #0a0a0a;
+  --bg2:    #111111;
+  --bg3:    #161616;
+  --panel:  #111111;
+  --border: #222222;
+  --bord2:  #2e2e2e;
+  --cyan:   #00b8d9;
+  --green:  #00e87a;
+  --red:    #ff3355;
+  --yellow: #ffc200;
+  --purple: #a07fff;
+  --text:   #e8e8e8;
+  --text2:  #888888;
+  --text3:  #444444;
+  --mono:   'Courier New', Courier, monospace;
+  --sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtle radial glow */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,212,255,.05), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(0,0,0,.95);
+  border-bottom: 1px solid #1a1a1a;
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center;
+  padding: 0 40px; height: 56px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  font-size: 22px; color: var(--cyan);
+  text-shadow: 0 0 20px rgba(0,212,255,.6);
+}
+.nav-logo-text {
+  font-size: 15px; font-weight: bold; letter-spacing: 3px;
+  color: var(--cyan); text-transform: uppercase;
+  font-family: var(--mono);
+}
+.nav-logo-text span { color: var(--text); }
+.nav-links {
+  display: flex; gap: 32px; margin-left: 48px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text2); text-decoration: none;
+  font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
+  font-family: var(--sans);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-cta {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  cursor: pointer; border-radius: 2px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.nav-cta:hover {
+  background: rgba(0,212,255,.08);
+  box-shadow: 0 0 20px rgba(0,212,255,.15);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 120px;
+  overflow: visible;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  padding: 5px 14px; border-radius: 2px;
+  margin-bottom: 40px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: blink 2s infinite;
+}
+.hero h1 {
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  max-width: 720px;
+  font-family: var(--sans);
+}
+.hero h1 .accent { color: var(--cyan); text-shadow: 0 0 40px rgba(0,212,255,.25); }
+.hero-sub {
+  color: var(--text2);
+  font-size: 15px;
+  max-width: 540px;
+  margin-bottom: 20px;
+  line-height: 1.75;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+.hero-proof {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.hero-proof-item {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: var(--text3);
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hero-proof-item::before {
+  content: '✓';
+  color: var(--green);
+  font-size: 11px;
+}
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+}
+.btn-primary {
+  background: rgba(0,212,255,.1);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 13px 32px; cursor: pointer;
+  border-radius: 2px; text-decoration: none;
+  transition: all .2s;
+}
+.btn-primary:hover {
+  background: rgba(0,212,255,.15);
+  box-shadow: 0 0 30px rgba(0,212,255,.2);
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--bord2);
+  color: var(--text2);
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 13px 32px; cursor: pointer;
+  border-radius: 2px; text-decoration: none;
+  transition: all .2s;
+}
+.btn-secondary:hover { border-color: var(--text2); color: var(--text); }
+
+/* Screenshot layout */
+.hero-screens {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 72px;
+  /* Subtle perspective tilt — feels 3D, very common on SaaS sites */
+  transform: perspective(1200px) rotateX(4deg);
+  transform-origin: top center;
+  transition: transform .6s ease;
+}
+.hero-screens:hover {
+  transform: perspective(1200px) rotateX(0deg);
+}
+
+/* Main screenshot */
+.screen-main {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--bord2);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,212,255,.06),
+    0 0 80px rgba(0,212,255,.1),
+    0 40px 120px rgba(0,0,0,.8);
+}
+.screen-main img {
+  width: 100%;
+  display: block;
+}
+/* Browser chrome bar on main */
+.screen-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #0d0d0d;
+  border-bottom: 1px solid var(--border);
+}
+.s-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.screen-url {
+  margin-left: 12px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text3);
+  background: #171717;
+  border: 1px solid var(--border);
+  padding: 3px 16px;
+  border-radius: 3px;
+}
+
+/* Floating signals panel — bottom-right corner */
+.screen-float {
+  position: absolute;
+  bottom: -48px;
+  right: -48px;
+  width: 42%;
+  background: var(--bg2);
+  border: 1px solid rgba(0,212,255,.18);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(0,212,255,.12),
+    0 20px 60px rgba(0,0,0,.7);
+  animation: float 4s ease-in-out infinite;
+}
+.screen-float img {
+  width: 100%;
+  display: block;
+}
+.screen-float:hover {
+  border-color: rgba(0,212,255,.35);
+  box-shadow:
+    0 0 50px rgba(0,212,255,.2),
+    0 20px 60px rgba(0,0,0,.7);
+  transform: scale(1.02);
+}
+.screen-float {
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.screen-float-label {
+  background: rgba(0,212,255,.06);
+  border-bottom: 1px solid rgba(0,212,255,.12);
+  padding: 5px 12px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Terminal mockup */
+.hero-terminal {
+  position: relative; z-index: 1;
+  margin-top: 64px;
+  width: 100%; max-width: 860px;
+  background: var(--panel);
+  border: 1px solid var(--bord2);
+  border-radius: 4px;
+  box-shadow: 0 0 80px rgba(0,212,255,.08), 0 40px 120px rgba(0,0,0,.6);
+  overflow: hidden;
+}
+.terminal-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-dot.r { background: #ff5f57; }
+.t-dot.y { background: #febc2e; }
+.t-dot.g { background: #28c840; }
+.terminal-title {
+  flex: 1; text-align: center;
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--text3); text-transform: uppercase;
+}
+.terminal-body {
+  padding: 20px 24px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.t-header {
+  display: flex; gap: 24px; margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.t-ticker { display: flex; flex-direction: column; gap: 2px; }
+.t-sym { font-size: 10px; color: var(--text3); letter-spacing: 1px; }
+.t-val { font-size: 13px; font-weight: bold; }
+.t-chg { font-size: 10px; }
+.up { color: var(--green); }
+.dn { color: var(--red); }
+.t-tabs {
+  display: flex; gap: 0; margin-bottom: 16px;
+}
+.t-tab {
+  padding: 5px 14px; font-size: 9px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text3);
+  border-bottom: 1px solid var(--border);
+  cursor: default;
+}
+.t-tab.active {
+  color: var(--cyan); border-bottom: 1px solid var(--cyan);
+}
+.t-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px; margin-bottom: 16px;
+}
+.t-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 12px;
+}
+.t-card-lbl { font-size: 8px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.t-card-val { font-size: 15px; font-weight: bold; }
+.t-row {
+  display: flex; justify-content: space-between;
+  padding: 5px 0; border-bottom: 1px solid rgba(22,32,53,.6);
+  font-size: 10px;
+}
+.t-row:last-child { border-bottom: none; }
+.t-lbl { color: var(--text2); }
+.sig-buy { color: var(--green); }
+.sig-sell { color: var(--red); }
+.sig-neu { color: var(--yellow); }
+
+/* ── SECTIONS ── */
+section { position: relative; z-index: 1; padding: 80px 24px; }
+.container { max-width: 1080px; margin: 0 auto; }
+.section-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 12px;
+  font-family: var(--mono);
+}
+.section-title {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 700; margin-bottom: 16px;
+  letter-spacing: -0.3px; line-height: 1.25;
+  font-family: var(--sans);
+}
+.section-sub {
+  color: var(--text2); font-size: 15px;
+  max-width: 520px; line-height: 1.75;
+  margin-bottom: 48px;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+hr.section-div {
+  border: none; border-top: 1px solid var(--border);
+  margin: 0 0 64px;
+}
+
+/* ── FEATURES ── */
+.features-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+.feature-row {
+  display: flex;
+  gap: 28px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+  cursor: pointer;
+  transition: background .15s;
+}
+.feature-row:nth-child(odd):hover  { background: rgba(255,255,255,.015); margin-right: -1px; padding-right: calc(48px + 1px); }
+.feature-row:nth-child(even):hover { background: rgba(255,255,255,.015); margin-left: -1px; padding-left: calc(48px + 1px); }
+.feature-row .feature-arrow {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text3);
+  transition: color .2s, transform .2s;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.feature-row:hover .feature-arrow { color: var(--cyan); transform: translateX(3px); }
+
+/* ── FEATURE DRAWER ── */
+.drawer-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+}
+.drawer-overlay.open { display: block; }
+.drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(560px, 100vw);
+  background: #0e0e0e;
+  border-left: 1px solid var(--border);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.drawer-num {
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 2px;
+  font-family: var(--mono);
+}
+.drawer-close {
+  background: none; border: none;
+  color: var(--text3); font-size: 18px;
+  cursor: pointer; line-height: 1;
+  padding: 4px 8px;
+  transition: color .2s;
+}
+.drawer-close:hover { color: var(--text); }
+.drawer-body {
+  padding: 36px 32px;
+  overflow-y: auto;
+  flex: 1;
+}
+.drawer-title {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--sans);
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.drawer-tag {
+  display: inline-block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  background: rgba(0,212,255,.07);
+  border: 1px solid rgba(0,212,255,.15);
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  margin-bottom: 24px;
+}
+.drawer-lead {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  font-family: var(--sans);
+  margin-bottom: 32px;
+}
+.drawer-section-title {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 16px;
+}
+.drawer-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.drawer-points li {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  font-family: var(--sans);
+}
+.drawer-points li strong {
+  color: var(--text);
+  font-weight: 600;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+.drawer-stat-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.drawer-stat {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 16px;
+  text-align: center;
+}
+.drawer-stat-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cyan);
+  font-family: var(--sans);
+  margin-bottom: 4px;
+}
+.drawer-stat-lbl {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--text3);
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+.feature-row:nth-child(odd) {
+  padding-right: 48px;
+  border-right: 1px solid var(--border);
+}
+.feature-row:nth-child(even) {
+  padding-left: 48px;
+}
+.feature-num {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  min-width: 24px;
+  padding-top: 2px;
+  font-weight: normal;
+}
+.feature-body {}
+.feature-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  margin-bottom: 8px;
+  font-family: var(--sans);
+}
+.feature-name .tag {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  background: rgba(0,212,255,.07);
+  border: 1px solid rgba(0,212,255,.15);
+  padding: 1px 7px;
+  border-radius: 2px;
+  vertical-align: middle;
+  font-weight: normal;
+}
+.feature-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.75;
+  font-weight: 400;
+  font-family: var(--sans);
+}
+.feature-icon {
+  font-size: 20px; margin-bottom: 14px;
+  display: block;
+}
+.feature-title {
+  font-size: 12px; font-weight: bold;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text); margin-bottom: 8px;
+}
+.feature-desc {
+  font-size: 11px; color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ── STATS ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+.stat-box {
+  background: var(--panel);
+  padding: 32px 24px;
+  text-align: center;
+}
+.stat-val {
+  font-size: 28px; font-weight: bold;
+  color: var(--cyan);
+  text-shadow: 0 0 20px rgba(0,212,255,.3);
+  margin-bottom: 6px;
+}
+.stat-lbl {
+  font-size: 9px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text3);
+}
+
+/* ── PRICING ── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.pricing-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 32px 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.pricing-card .pricing-cta {
+  margin-top: auto;
+}
+.pricing-card.featured {
+  border-color: var(--cyan);
+  box-shadow: 0 0 40px rgba(0,212,255,.08);
+}
+.pricing-badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--cyan); color: var(--bg);
+  font-size: 8px; letter-spacing: 2px;
+  text-transform: uppercase; font-weight: bold;
+  padding: 3px 12px; border-radius: 2px;
+  white-space: nowrap;
+}
+.pricing-tier {
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 10px;
+}
+.pricing-price {
+  font-size: 32px; font-weight: bold;
+  color: var(--text); margin-bottom: 4px;
+}
+.pricing-price span {
+  font-size: 13px; color: var(--text2); font-weight: normal;
+}
+.pricing-desc {
+  font-size: 13px; color: var(--text2);
+  margin-bottom: 24px; line-height: 1.65;
+  font-family: var(--sans);
+}
+.pricing-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 0 0 20px;
+}
+.pricing-features {
+  list-style: none; margin-bottom: 28px;
+}
+.pricing-features li {
+  font-size: 13px; color: var(--text2);
+  padding: 5px 0;
+  display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.5;
+  font-family: var(--sans);
+}
+.pricing-features li::before {
+  content: '✓'; color: var(--green);
+  font-weight: bold; flex-shrink: 0;
+  margin-top: 1px;
+}
+.pricing-features li.na { color: var(--text3); }
+.pricing-features li.na::before { content: '—'; color: var(--text3); }
+.pricing-cta {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--bord2);
+  color: var(--text2);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 11px; cursor: pointer; border-radius: 2px;
+  text-decoration: none; display: block; text-align: center;
+  transition: all .2s;
+}
+.pricing-cta:hover { border-color: var(--text2); color: var(--text); }
+.pricing-card.featured .pricing-cta {
+  border-color: var(--cyan); color: var(--cyan);
+  background: rgba(0,212,255,.06);
+}
+.pricing-card.featured .pricing-cta:hover {
+  background: rgba(0,212,255,.12);
+  box-shadow: 0 0 20px rgba(0,212,255,.15);
+}
+
+/* ── CONTACT ── */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media(max-width: 720px) { .contact-wrap { grid-template-columns: 1fr; gap: 40px; } }
+
+.contact-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 20px;
+}
+.contact-heading {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 14px;
+  font-family: var(--sans);
+}
+.contact-tagline {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 40px;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+.contact-steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.contact-step {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.step-num {
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 1px;
+  min-width: 20px;
+  padding-top: 2px;
+}
+.step-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  margin-bottom: 4px;
+  font-family: var(--sans);
+}
+.step-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+  font-family: var(--sans);
+}
+.contact-email-line {
+  margin-top: 28px;
+  font-size: 9px;
+  color: var(--text3);
+  letter-spacing: 1px;
+}
+.contact-email-line a {
+  color: var(--text2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color .2s, border-color .2s;
+}
+.contact-email-line a:hover { color: var(--cyan); border-color: var(--cyan); }
+
+.contact-form {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 32px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form form .form-submit {
+  margin-top: 24px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 8px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--sans); font-size: 14px;
+  padding: 9px 0; border-radius: 0; outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--cyan);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text3); }
+.form-group textarea { resize: none; height: 90px; }
+.form-group select { appearance: none; cursor: pointer; color: var(--text2); }
+.form-group select option { background: var(--bg2); }
+.form-submit {
+  width: 100%;
+  background: rgba(0,212,255,.08);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 11px; cursor: pointer; border-radius: 2px;
+  transition: all .2s; margin-top: 4px;
+}
+.form-submit:hover {
+  background: rgba(0,212,255,.14);
+  box-shadow: 0 0 20px rgba(0,212,255,.15);
+}
+.form-success {
+  display: none;
+  background: rgba(0,232,122,.08);
+  border: 1px solid rgba(0,232,122,.3);
+  color: var(--green); font-size: 11px;
+  padding: 12px; border-radius: 2px;
+  text-align: center; margin-top: 12px;
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 32px 40px;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-size: 12px; color: var(--cyan); letter-spacing: 2px; }
+.footer-logo span { color: var(--text2); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: var(--text3); font-size: 9px; letter-spacing: 1px; text-decoration: none; }
+.footer-links a:hover { color: var(--text2); }
+.footer-copy { font-size: 9px; color: var(--text3); letter-spacing: 1px; }
+
+/* Blinking cursor */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { animation: blink 1s infinite; color: var(--cyan); }
+
+/* Glow line */
+.glow-line {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.3;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-icon">α</span>
+    <span class="nav-logo-text">Alpha<span>Edge</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">▶ Get Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Live Market Data</div>
+  <h1>Stop Cobbling Together Tools.<br><span class="accent">One Terminal</span> for Every Signal<br>Your Team Needs.</h1>
+  <p class="hero-sub">AlphaEdge is a professional quant research terminal built for boutique investment firms — pre-earnings anomaly detection, multi-strategy signals, portfolio risk, and live news in one place. No Bloomberg subscription required.</p>
+  <div class="hero-proof">
+    <span class="hero-proof-item">150+ stocks monitored</span>
+    <span class="hero-proof-item">Real-time data</span>
+    <span class="hero-proof-item">Setup in minutes</span>
+    <span class="hero-proof-item">Per-firm pricing</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">▶ Request Demo</a>
+    <a href="#features" class="btn-secondary">See Features</a>
+  </div>
+
+  <!-- Screenshots -->
+  <div class="hero-screens" id="heroScreens">
+
+    <!-- Main screenshot -->
+    <div class="screen-main">
+      <div class="screen-bar">
+        <span class="s-dot" style="background:#ff5f57"></span>
+        <span class="s-dot" style="background:#febc2e"></span>
+        <span class="s-dot" style="background:#28c840"></span>
+        <span class="screen-url" id="mainUrl">app.alphaedge.io / scanner</span>
+      </div>
+      <img src="screenshot-scanner.png" alt="AlphaEdge" id="mainImg">
+    </div>
+
+    <!-- Floating panel — click to swap -->
+    <div class="screen-float" id="floatPanel" onclick="swapScreens()" title="Click to expand">
+      <div class="screen-float-label" id="floatLabel">α SIGNAL ANALYSIS <span style="opacity:.5;font-size:7px;margin-left:6px">CLICK TO EXPAND ↗</span></div>
+      <img src="screenshot-signals.png" alt="AlphaEdge" id="floatImg">
+    </div>
+
+  </div>
+</section>
+
+<div style="height:80px"></div>
+<div class="glow-line"></div>
+
+<!-- STATS -->
+<section style="padding: 64px 24px;">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val">150+</div>
+        <div class="stat-lbl">Stocks Monitored</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">Live</div>
+        <div class="stat-lbl">Market Data</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">7</div>
+        <div class="stat-lbl">Analysis Modules</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">24/7</div>
+        <div class="stat-lbl">Cloud Hosted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <h2 class="section-title">Everything your analysts need,<br>in one terminal</h2>
+    <p class="section-sub">Built for boutique investment firms who need institutional-grade tools without the institutional price tag.</p>
+
+    <div class="features-table">
+
+      <div class="feature-row" onclick="openDrawer('scanner')">
+        <span class="feature-num">01</span>
+        <div class="feature-body">
+          <div class="feature-name">Market Scanner</div>
+          <div class="feature-desc">Real-time screening across 150+ S&amp;P 500 stocks. Filter by volume anomalies, sector momentum, and custom signal thresholds.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('signals')">
+        <span class="feature-num">02</span>
+        <div class="feature-body">
+          <div class="feature-name">Signal Analysis</div>
+          <div class="feature-desc">Multi-strategy signal engine: RSI mean reversion, 20d momentum, Bollinger Bands, MA50, and PEAD detection — all scored in a single composite view.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('pead')">
+        <span class="feature-num">03</span>
+        <div class="feature-body">
+          <div class="feature-name">Pre-Earnings Anomaly Scanner <span class="tag">Proprietary</span></div>
+          <div class="feature-desc">Detects statistical anomalies in price-volume correlation before earnings dates. Flags CRITICAL, HIGH, and MEDIUM signals across the full universe.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('risk')">
+        <span class="feature-num">04</span>
+        <div class="feature-body">
+          <div class="feature-name">Portfolio Risk Dashboard</div>
+          <div class="feature-desc">Live P&amp;L tracking, VaR 95%, CVaR, sector exposure, real correlation matrix, and portfolio beta — all computed from live prices.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('backtest')">
+        <span class="feature-num">05</span>
+        <div class="feature-body">
+          <div class="feature-name">Backtest Engine</div>
+          <div class="feature-desc">Test any strategy on historical data. Configurable entry/exit rules, stop-loss, take-profit. Equity curve, drawdown analysis, and win rate statistics.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('watchlist')">
+        <span class="feature-num">06</span>
+        <div class="feature-body">
+          <div class="feature-name">Watchlist &amp; Alerts</div>
+          <div class="feature-desc">Per-user persistent watchlists with one-click bulk scanning. Automated email alerts when anomaly signals breach your defined threshold.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('news')">
+        <span class="feature-num">07</span>
+        <div class="feature-body">
+          <div class="feature-name">News &amp; Earnings Calendar</div>
+          <div class="feature-desc">Live news feed with sentiment scoring. Upcoming earnings with EPS estimates, analyst consensus, and historical beat/miss history.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+      <div class="feature-row" onclick="openDrawer('pdf')">
+        <span class="feature-num">08</span>
+        <div class="feature-body">
+          <div class="feature-name">PDF Reports</div>
+          <div class="feature-desc">One-click export of your full portfolio risk report as a client-ready PDF. Dark-themed, branded, ready to share with management or investors.</div>
+        </div>
+        <span class="feature-arrow">→</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-sub">No per-seat fees. No hidden costs. One flat monthly rate per firm. Contact us to get started.</p>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price">€299 <span>/ month</span></div>
+        <div class="pricing-desc">For small teams just getting started with quant research.</div>
+        <hr class="pricing-divider">
+        <ul class="pricing-features">
+          <li>1 user account</li>
+          <li>Market Scanner (150+ stocks)</li>
+          <li>Signal Analysis — 3 strategies</li>
+          <li>Watchlist (up to 20 tickers)</li>
+          <li>News &amp; Earnings calendar</li>
+          <li>Cloud hosted — always on</li>
+          <li class="na">Portfolio Risk Dashboard</li>
+          <li class="na">Pre-Earnings Anomaly Scanner</li>
+          <li class="na">Email Alerts</li>
+          <li class="na">PDF Reports</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">▶ Contact Us</a>
+      </div>
+
+      <!-- Professional -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-price">€699 <span>/ month</span></div>
+        <div class="pricing-desc">For active firms that need the full analytical toolkit.</div>
+        <hr class="pricing-divider">
+        <ul class="pricing-features">
+          <li>Up to 5 user accounts</li>
+          <li>Market Scanner (150+ stocks)</li>
+          <li>Signal Analysis — all strategies + PEAD</li>
+          <li>Unlimited watchlists</li>
+          <li>News &amp; Earnings calendar</li>
+          <li>Cloud hosted — always on</li>
+          <li>Portfolio Risk Dashboard (live P&amp;L)</li>
+          <li>Pre-Earnings Anomaly Scanner</li>
+          <li>Email Alerts (configurable)</li>
+          <li>PDF Portfolio Reports</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">▶ Contact Us</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price">From €1299 <span>/ month</span></div>
+        <div class="pricing-desc">For larger firms needing custom deployment and dedicated support.</div>
+        <hr class="pricing-divider">
+        <ul class="pricing-features">
+          <li>Unlimited user accounts</li>
+          <li>Everything in Professional</li>
+          <li>Private cloud or on-premise deployment</li>
+          <li>Custom domain (your branding)</li>
+          <li>Custom data integrations</li>
+          <li>Dedicated support &amp; onboarding</li>
+          <li>SLA guarantee</li>
+          <li>Custom feature development</li>
+        </ul>
+        <a href="#contact" class="pricing-cta">▶ Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+
+      <!-- Left: info -->
+      <div>
+        <div class="contact-label">Get Started</div>
+        <div class="contact-heading">See AlphaEdge<br>in Your Workflow</div>
+        <div class="contact-tagline">We'll walk you through a live session tailored to your firm's strategy. No slides. No commitment. Just the terminal.</div>
+
+        <div class="contact-steps">
+          <div class="contact-step">
+            <span class="step-num">01</span>
+            <div>
+              <div class="step-title">Submit your details</div>
+              <div class="step-desc">Takes 60 seconds. We respond within one business day.</div>
+            </div>
+          </div>
+          <div class="contact-step">
+            <span class="step-num">02</span>
+            <div>
+              <div class="step-title">30-Minute Live Demo</div>
+              <div class="step-desc">We show you the terminal live — Scanner, Signals, Risk, PEAD — against real market data.</div>
+            </div>
+          </div>
+          <div class="contact-step">
+            <span class="step-num">03</span>
+            <div>
+              <div class="step-title">7-Day Free Trial</div>
+              <div class="step-desc">Full access, your team, real data. No credit card required.</div>
+            </div>
+          </div>
+          <div class="contact-step">
+            <span class="step-num">04</span>
+            <div>
+              <div class="step-title">Your Team Is Live</div>
+              <div class="step-desc">Accounts provisioned and onboarding completed within 24 hours of signup.</div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Jane Smith" required>
+          </div>
+          <div class="form-group">
+            <label>Firm / Company</label>
+            <input type="text" name="company" placeholder="Acme Capital" required>
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" name="email" placeholder="jane@acmecapital.com" required>
+          </div>
+          <div class="form-group">
+            <label>Team Size</label>
+            <select name="plan">
+              <option value="demo">Just me (1 analyst)</option>
+              <option value="starter">Small team (2–3)</option>
+              <option value="professional">Mid-size team (4–10)</option>
+              <option value="enterprise">Larger firm (10+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Anything specific you want to see? <span style="color:var(--text3)">(optional)</span></label>
+            <textarea name="message" placeholder="e.g. pre-earnings scanner, portfolio risk, PEAD strategy..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Request Demo</button>
+          <div class="form-success" id="formSuccess">✓ Received. We'll be in touch within one business day.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="featureDrawer">
+  <div class="drawer-header">
+    <span class="drawer-num" id="drawerNum">01 / 08</span>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">α Alpha<span>Edge</span></div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 AlphaEdge · NOT FINANCIAL ADVICE</div>
+</footer>
+
+<script>
+// Smooth form submission via Formspree (free)
+async function submitForm(e) {
+  e.preventDefault();
+  const form = document.getElementById('contactForm');
+  const btn  = form.querySelector('.form-submit');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+
+  const data = new FormData(form);
+  try {
+    // Replace REPLACE_WITH_FORMSPREE_ID with your Formspree form ID
+    const res = await fetch('https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if(res.ok){
+      form.reset();
+      document.getElementById('formSuccess').style.display = 'block';
+      btn.textContent = '✓ Sent';
+    } else {
+      btn.textContent = '▶ Send Request'; btn.disabled = false;
+      alert('Error sending. Please email us directly at cigoj.patrik@gmail.com');
+    }
+  } catch(err) {
+    btn.textContent = '▶ Send Request'; btn.disabled = false;
+    alert('Error sending. Please email us directly at cigoj.patrik@gmail.com');
+  }
+}
+
+// Animate stats on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.style.opacity = '1';
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.feature-card, .pricing-card, .stat-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transition = 'opacity 0.4s ease';
+  observer.observe(el);
+});
+
+// Feature drawer
+const featureData = {
+  scanner: {
+    num: '01 / 08', title: 'Market Scanner',
+    lead: 'A live, always-on screening engine that monitors the full S&P 500 universe in real time. Designed to surface actionable opportunities before the crowd notices them.',
+    stats: [
+      { val: '150+', lbl: 'Stocks tracked' },
+      { val: 'Live', lbl: 'Price data' },
+      { val: '5', lbl: 'Filter modes' },
+    ],
+    section: 'What it does',
+    points: [
+      { title: 'Top Movers', desc: 'Ranks stocks by intraday price movement and relative volume. Updated continuously.' },
+      { title: 'Volume Anomaly Filter', desc: 'Flags stocks trading at 2× or more their 20-day average volume — a classic institutional activity signal.' },
+      { title: 'Sector Heatmap', desc: 'Color-coded grid showing which sectors are leading or lagging the market in real time.' },
+      { title: 'Volume Anomaly Chart', desc: 'Bar chart visualizing the volume spike ratio across the top movers, allowing quick visual triage.' },
+      { title: 'Anomaly Alerts', desc: 'Stocks flagged with CRITICAL or HIGH anomaly scores are surfaced in a dedicated alerts panel on the right.' },
+    ]
+  },
+  signals: {
+    num: '02 / 08', title: 'Signal Analysis',
+    lead: 'A multi-strategy signal engine that runs five independent quantitative strategies on any ticker simultaneously, combining them into a single composite buy/sell/neutral recommendation.',
+    stats: [
+      { val: '5', lbl: 'Strategies' },
+      { val: 'Live', lbl: 'RSI / Price data' },
+      { val: 'PEAD', lbl: 'Drift detection' },
+    ],
+    section: 'Strategies included',
+    points: [
+      { title: 'RSI Mean Reversion', desc: 'Identifies oversold (RSI < 30) and overbought (RSI > 70) conditions for counter-trend entries.' },
+      { title: '20-Day Momentum', desc: 'Compares current price to 20-day moving average to detect short-term trend continuation setups.' },
+      { title: 'Bollinger Band Squeeze', desc: 'Flags price touching the lower or upper band, signaling potential breakout or reversal zones.' },
+      { title: 'MA50 Trend Filter', desc: 'Uses the 50-day moving average as a trend confirmation layer — long signals are only valid above MA50.' },
+      { title: 'PEAD Detection', desc: 'Tags stocks with Post-Earnings Announcement Drift patterns — volume spike + gap + continued drift in same direction.' },
+    ]
+  },
+  pead: {
+    num: '03 / 08', title: 'Pre-Earnings Anomaly Scanner',
+    tag: 'Proprietary',
+    lead: 'AlphaEdge\'s proprietary scanner detects unusual price-volume behavior in the days leading up to earnings announcements — patterns historically associated with informed trading activity.',
+    stats: [
+      { val: '3', lbl: 'Signal tiers' },
+      { val: '14d', lbl: 'Look-back window' },
+      { val: 'Daily', lbl: 'Universe scan' },
+    ],
+    section: 'How the algorithm works',
+    points: [
+      { title: 'Volume correlation', desc: 'Computes the correlation between price change and volume over a 14-day rolling window ahead of each earnings date.' },
+      { title: 'Anomaly scoring', desc: 'Scores each stock on a combination of volume spike ratio, price-volume correlation strength, and proximity to earnings.' },
+      { title: 'CRITICAL signals', desc: 'Triggered when volume exceeds 3× average, correlation > 0.7, and earnings are within 10 days. Highest conviction.' },
+      { title: 'HIGH signals', desc: 'Volume 2–3× average with moderate correlation. Worth monitoring closely.' },
+      { title: 'MEDIUM signals', desc: 'Early-stage anomaly. Lower conviction but useful for building a watchlist ahead of the event.' },
+    ]
+  },
+  risk: {
+    num: '04 / 08', title: 'Portfolio Risk Dashboard',
+    lead: 'A live portfolio tracker that pulls real-time prices for all your positions and computes institutional-grade risk metrics — the same analytics used by hedge fund risk desks, in your browser.',
+    stats: [
+      { val: 'VaR 95%', lbl: 'Value at Risk' },
+      { val: 'CVaR', lbl: 'Tail risk' },
+      { val: 'Live', lbl: 'P&L tracking' },
+    ],
+    section: 'Metrics computed live',
+    points: [
+      { title: 'P&L per position', desc: 'Entry price vs. current price, direction (long/short), quantity, unrealized gain/loss in € and %.' },
+      { title: 'VaR 95%', desc: 'Value at Risk at 95% confidence — the maximum expected 1-day loss under normal market conditions.' },
+      { title: 'CVaR', desc: 'Conditional Value at Risk — the expected loss in the worst 5% of scenarios. More conservative than VaR.' },
+      { title: 'Portfolio Beta', desc: 'Weighted beta of your full portfolio vs. S&P 500. Indicates how much your book moves with the market.' },
+      { title: 'Sector exposure', desc: 'Donut chart showing allocation by sector, updated with every position add/remove.' },
+    ]
+  },
+  backtest: {
+    num: '05 / 08', title: 'Backtest Engine',
+    lead: 'Test any trading strategy against years of historical data before committing capital. Configure your rules, run the simulation, and get a full performance report in seconds.',
+    stats: [
+      { val: '5y', lbl: 'Historical data' },
+      { val: 'Equity curve', lbl: 'Visual output' },
+      { val: 'Win rate', lbl: 'Key metric' },
+    ],
+    section: 'What you can configure',
+    points: [
+      { title: 'Entry signal', desc: 'Choose from RSI oversold, MA crossover, volume spike, Bollinger breakout, or custom threshold.' },
+      { title: 'Exit rules', desc: 'Set take-profit % and stop-loss % for automatic position exit.' },
+      { title: 'Position sizing', desc: 'Fixed capital per trade or percentage of portfolio allocation.' },
+      { title: 'Output metrics', desc: 'Total return, annualized return, Sharpe ratio, max drawdown, win rate, number of trades.' },
+      { title: 'Equity curve', desc: 'Interactive chart showing portfolio value over the full backtest period with drawdown overlay.' },
+    ]
+  },
+  watchlist: {
+    num: '06 / 08', title: 'Watchlist & Alerts',
+    lead: 'Build and maintain persistent watchlists per analyst. Run a full signal scan on your entire watchlist with one click. Get notified by email the moment a stock in your list triggers a critical anomaly.',
+    stats: [
+      { val: 'Unlimited', lbl: 'Tickers per list' },
+      { val: 'Email', lbl: 'Alert delivery' },
+      { val: 'Per-user', lbl: 'Persistence' },
+    ],
+    section: 'How it works',
+    points: [
+      { title: 'Add tickers', desc: 'Type any S&P 500 ticker to add it to your watchlist. Data is saved to your account and persists across sessions.' },
+      { title: 'One-click scan', desc: 'Runs the full signal + anomaly engine across every ticker in your list simultaneously.' },
+      { title: 'Email alerts', desc: 'When a stock in your watchlist crosses a CRITICAL or HIGH anomaly threshold, AlphaEdge sends you an automated email instantly.' },
+      { title: 'Per-user isolation', desc: 'Each analyst has their own watchlist. No shared state, no overwrites.' },
+      { title: 'Days to earnings', desc: 'Each ticker displays the number of days until next earnings — helping you prioritize time-sensitive setups.' },
+    ]
+  },
+  news: {
+    num: '07 / 08', title: 'News & Earnings Calendar',
+    lead: 'A live news feed with sentiment scoring and a forward-looking earnings calendar — everything your analysts need to stay ahead of market-moving events without leaving the terminal.',
+    stats: [
+      { val: 'Live', lbl: 'News feed' },
+      { val: 'EPS', lbl: 'Estimates' },
+      { val: 'Sentiment', lbl: 'Scoring' },
+    ],
+    section: 'What\'s included',
+    points: [
+      { title: 'Live news feed', desc: 'Articles from major financial publishers, tagged with BULLISH / BEARISH / NEUTRAL sentiment scores computed automatically.' },
+      { title: 'Upcoming earnings', desc: 'Calendar of upcoming earnings dates for all tracked stocks, sorted by proximity.' },
+      { title: 'EPS estimates', desc: 'Analyst consensus EPS estimates and revenue forecasts for the next earnings report.' },
+      { title: 'Beat/miss history', desc: 'Historical EPS beat/miss record for each company — useful context for gauging reaction risk.' },
+      { title: 'Filter by ticker', desc: 'Switch the news feed to show only articles relevant to a specific stock or sector.' },
+    ]
+  },
+  pdf: {
+    num: '08 / 08', title: 'PDF Reports',
+    lead: 'Generate a professional, client-ready portfolio risk report with a single click. Dark-themed, cleanly formatted, and ready to send to management, compliance, or investors.',
+    stats: [
+      { val: '1-click', lbl: 'Export' },
+      { val: 'A4', lbl: 'Format' },
+      { val: 'Live data', lbl: 'At time of export' },
+    ],
+    section: 'Report contents',
+    points: [
+      { title: 'Portfolio summary', desc: 'All positions with entry price, current price, direction, unrealized P&L — as of the moment of export.' },
+      { title: 'Risk metrics', desc: 'VaR 95%, CVaR, portfolio beta, and total portfolio value prominently displayed.' },
+      { title: 'Sector allocation', desc: 'Breakdown of exposure by sector with allocation percentages.' },
+      { title: 'Branding', desc: 'AlphaEdge-branded header with export timestamp. Clean, professional layout suitable for client distribution.' },
+      { title: 'No setup required', desc: 'Click "PDF Report" in the Portfolio tab. The file downloads instantly — no email, no waiting.' },
+    ]
+  }
+};
+
+function openDrawer(id) {
+  const d = featureData[id];
+  if (!d) return;
+  document.getElementById('drawerNum').textContent = d.num;
+
+  const statsHtml = d.stats ? `
+    <div class="drawer-stat-row">
+      ${d.stats.map(s => `<div class="drawer-stat"><div class="drawer-stat-val">${s.val}</div><div class="drawer-stat-lbl">${s.lbl}</div></div>`).join('')}
+    </div>` : '';
+
+  const tagHtml = d.tag ? `<div class="drawer-tag">${d.tag}</div>` : '';
+
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="drawer-title">${d.title}</div>
+    ${tagHtml}
+    <p class="drawer-lead">${d.lead}</p>
+    ${statsHtml}
+    <div class="drawer-section-title">${d.section}</div>
+    <ul class="drawer-points">
+      ${d.points.map(p => `<li><strong>${p.title}</strong>${p.desc}</li>`).join('')}
+    </ul>
+    <a href="#contact" class="btn-primary" onclick="closeDrawer()" style="display:inline-block;margin-top:8px">▶ Request Demo</a>
+  `;
+
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('featureDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('featureDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+// Screenshot swap
+const screens = {
+  scanner: {
+    src: 'screenshot-scanner.png',
+    url: 'app.alphaedge.io / scanner',
+    label: '▲ MARKET SCANNER'
+  },
+  signals: {
+    src: 'screenshot-signals.png',
+    url: 'app.alphaedge.io / signals',
+    label: 'α SIGNAL ANALYSIS'
+  }
+};
+let mainIs = 'scanner';
+
+function swapScreens() {
+  const mainImg   = document.getElementById('mainImg');
+  const mainUrl   = document.getElementById('mainUrl');
+  const floatImg  = document.getElementById('floatImg');
+  const floatLabel = document.getElementById('floatLabel');
+  const container = document.getElementById('heroScreens');
+
+  // Fade out
+  container.style.opacity = '0';
+  container.style.transition = 'opacity .2s';
+
+  setTimeout(() => {
+    if (mainIs === 'scanner') {
+      mainImg.src   = screens.signals.src;
+      mainUrl.textContent = screens.signals.url;
+      floatImg.src  = screens.scanner.src;
+      floatLabel.innerHTML = screens.scanner.label + '<span style="opacity:.5;font-size:7px;margin-left:6px">CLICK TO EXPAND ↗</span>';
+      mainIs = 'signals';
+    } else {
+      mainImg.src   = screens.scanner.src;
+      mainUrl.textContent = screens.scanner.url;
+      floatImg.src  = screens.signals.src;
+      floatLabel.innerHTML = screens.signals.label + '<span style="opacity:.5;font-size:7px;margin-left:6px">CLICK TO EXPAND ↗</span>';
+      mainIs = 'scanner';
+    }
+    container.style.opacity = '1';
+  }, 200);
+}
+</script>
+</body>
+</html>
